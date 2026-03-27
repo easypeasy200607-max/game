@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#050a1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>REAL LIFE SYSTEM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- BOOT SCREEN -->
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-content">
+      <div class="boot-logo">
+        <div class="system-emblem">⚡</div>
+        <h1 class="boot-title">SYSTEM</h1>
+        <p class="boot-sub">SELF-MASTERY INTERFACE v1.0</p>
+      </div>
+      <div class="boot-bar-wrap">
+        <div class="boot-bar" id="boot-bar"></div>
+      </div>
+      <p class="boot-loading" id="boot-text">INITIALIZING...</p>
+    </div>
+    <div class="scanlines"></div>
+  </div>
+
+  <!-- LEVEL UP OVERLAY -->
+  <div id="levelup-overlay" class="levelup-overlay hidden">
+    <div class="levelup-burst"></div>
+    <div class="levelup-content">
+      <p class="levelup-label">YOU HAVE LEVELED UP!</p>
+      <p class="levelup-level" id="levelup-num">LV. 2</p>
+      <p class="levelup-sub">STAT POINTS AVAILABLE: <span id="levelup-pts">5</span></p>
+      <button class="levelup-btn" onclick="closeLevelUp()">ALLOCATE STATS</button>
+    </div>
+  </div>
+
+  <!-- QUEST NOTIFICATION -->
+  <div id="quest-notif" class="quest-notif hidden"></div>
+
+  <!-- MAIN APP -->
+  <div id="app" class="app hidden">
+
+    <!-- HEADER -->
+    <header class="sys-header">
+      <div class="header-left">
+        <span class="sys-tag">SYSTEM</span>
+      </div>
+      <div class="header-center">
+        <span class="header-title">KISHORE K</span>
+      </div>
+      <div class="header-right">
+        <span class="gold-display">💰 <span id="header-gold">0</span></span>
+      </div>
+    </header>
+
+    <!-- PAGES -->
+    <main class="page-container">
+
+      <!-- STATUS PAGE -->
+      <section class="page active" id="page-status">
+        <div class="player-card">
+          <div class="player-rank-badge" id="rank-badge">E</div>
+          <div class="player-info">
+            <h2 class="player-name">PLAYER ONE</h2>
+            <p class="player-title" id="player-title">Lazy Giant</p>
+            <div class="player-level">
+              <span class="lv-label">LV.</span>
+              <span class="lv-num" id="player-level-display">1</span>
+            </div>
+          </div>
+          <div class="player-avatar">
+            <div class="avatar-ring"></div>
+            <div class="avatar-inner">⚔️</div>
+          </div>
+        </div>
+
+        <!-- HP/MP Bars -->
+        <div class="vital-bars">
+          <div class="bar-row">
+            <span class="bar-label" title="Energy">HP</span>
+            <div class="bar-track">
+              <div class="bar-fill hp-fill" id="hp-bar" style="width:100%"></div>
+            </div>
+            <span class="bar-val" id="hp-val">1000/1000</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">MP</span>
+            <div class="bar-track">
+              <div class="bar-fill mp-fill" id="mp-bar" style="width:100%"></div>
+            </div>
+            <span class="bar-val" id="mp-val">500/500</span>
+          </div>
+        </div>
+
+        <!-- XP Bar -->
+        <div class="xp-section">
+          <div class="xp-header">
+            <span>EXPERIENCE</span>
+            <span id="xp-text">0 / 100</span>
+          </div>
+          <div class="xp-track">
+            <div class="xp-fill" id="xp-bar"></div>
+          </div>
+        </div>
+
+        <!-- Stat Points Banner -->
+        <div class="stat-points-banner" id="stat-banner" style="display:none">
+          <span>⚡ UNALLOCATED STAT POINTS: <strong id="banner-pts">0</strong></span>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+          <div class="stat-card" id="stat-BODY">
+            <div class="stat-icon">💪</div>
+            <div class="stat-name">BODY</div>
+            <div class="stat-value" id="val-BODY">10</div>
+            <button class="stat-plus" onclick="allocateStat('BODY')">+</button>
+          </div>
+          <div class="stat-card" id="stat-CODE">
+            <div class="stat-icon">💻</div>
+            <div class="stat-name">CODE</div>
+            <div class="stat-value" id="val-CODE">10</div>
+            <button class="stat-plus" onclick="allocateStat('CODE')">+</button>
+          </div>
+          <div class="stat-card" id="stat-MIND">
+            <div class="stat-icon">🧠</div>
+            <div class="stat-name">MIND</div>
+            <div class="stat-value" id="val-MIND">10</div>
+            <button class="stat-plus" onclick="allocateStat('MIND')">+</button>
+          </div>
+          <div class="stat-card" id="stat-GRIT">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-name">GRIT</div>
+            <div class="stat-value" id="val-GRIT">10</div>
+            <button class="stat-plus" onclick="allocateStat('GRIT')">+</button>
+          </div>
+          <div class="stat-card" id="stat-SOCIAL">
+            <div class="stat-icon">🤝</div>
+            <div class="stat-name">SOCIAL</div>
+            <div class="stat-value" id="val-SOCIAL">10</div>
+            <button class="stat-plus" onclick="allocateStat('SOCIAL')">+</button>
+          </div>
+          <div class="stat-card" id="stat-AURA">
+            <div class="stat-icon">✨</div>
+            <div class="stat-name">AURA</div>
+            <div class="stat-value" id="val-AURA">10</div>
+            <button class="stat-plus" onclick="allocateStat('AURA')">+</button>
+          </div>
+        </div>
+
+        <!-- Skills -->
+        <div class="section-title">SKILLS</div>
+        <div class="skills-list" id="skills-list"></div>
+
+        <!-- Action Buttons -->
+        <button class="action-btn glow-btn" onclick="gainXP(50)">💪 WORKOUT (+50 XP)</button>
+        <button class="action-btn glow-btn" style="border-color:var(--neon2);color:var(--neon2)" onclick="gainXP(40)">💻
+          CODE SESSION (+40 XP)</button>
+        <button class="action-btn glow-btn" style="border-color:var(--hp);color:var(--hp)" onclick="gainXP(30)">🧠
+          MEDITATE (+30 XP)</button>
+      </section>
+
+      <!-- QUESTS PAGE -->
+      <section class="page" id="page-quests">
+        <div class="section-title">QUEST LOG</div>
+        <div class="quest-tabs">
+          <button class="qtab active" onclick="filterQuests('all', this)">ALL</button>
+          <button class="qtab" onclick="filterQuests('main', this)">MAIN</button>
+          <button class="qtab" onclick="filterQuests('daily', this)">DAILY</button>
+          <button class="qtab" onclick="filterQuests('emergency', this)">EMERGENCY</button>
+        </div>
+        <div id="quest-list" class="quest-list"></div>
+      </section>
+
+      <!-- INVENTORY PAGE -->
+      <section class="page" id="page-inventory">
+        <div class="section-title">INVENTORY</div>
+        <div class="inv-slots-header">
+          <span id="inv-count">0 / 30 SLOTS</span>
+          <span id="inv-power">POWER: <strong id="inv-power-val">0</strong></span>
+        </div>
+        <div class="equipment-panel">
+          <div class="equip-slot" id="equip-weapon" data-slot="weapon"><span class="slot-label">WEAPON</span><span
+              class="slot-item" id="equipped-weapon">—</span></div>
+          <div class="equip-slot" id="equip-armor" data-slot="armor"><span class="slot-label">ARMOR</span><span
+              class="slot-item" id="equipped-armor">—</span></div>
+          <div class="equip-slot" id="equip-ring" data-slot="ring"><span class="slot-label">RING</span><span
+              class="slot-item" id="equipped-ring">—</span></div>
+          <div class="equip-slot" id="equip-necklace" data-slot="necklace"><span class="slot-label">NECKLACE</span><span
+              class="slot-item" id="equipped-necklace">—</span></div>
+        </div>
+        <div class="inv-grid" id="inv-grid"></div>
+        <div id="item-detail" class="item-detail hidden"></div>
+      </section>
+
+      <!-- MISSIONS PAGE -->
+      <section class="page" id="page-missions">
+        <div class="section-title">DAILY MISSIONS</div>
+        <div class="mission-reset">RESETS IN: <span id="mission-timer">00:00:00</span></div>
+        <div id="mission-list" class="mission-list"></div>
+        <div class="section-title" style="margin-top:20px">ACHIEVEMENTS</div>
+        <div id="achievement-list" class="achievement-list"></div>
+      </section>
+
+      <!-- SHOP PAGE -->
+      <section class="page" id="page-shop">
+        <div class="section-title">SYSTEM SHOP</div>
+        <div class="shop-balance">GOLD: <span id="shop-gold">0</span> 💰</div>
+        <div class="shop-tabs">
+          <button class="qtab active" onclick="filterShop('skills', this)">SKILLS</button>
+          <button class="qtab" onclick="filterShop('items', this)">ITEMS</button>
+          <button class="qtab" onclick="filterShop('potions', this)">POTIONS</button>
+        </div>
+        <div id="shop-list" class="shop-list"></div>
+      </section>
+
+    </main>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-page="status" onclick="navigate('status', this)">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">STATUS</span>
+      </button>
+      <button class="nav-btn" data-page="quests" onclick="navigate('quests', this)">
+        <span class="nav-icon">📜</span>
+        <span class="nav-label">QUESTS</span>
+        <span class="nav-badge" id="quest-badge" style="display:none"></span>
+      </button>
+      <button class="nav-btn" data-page="inventory" onclick="navigate('inventory', this)">
+        <span class="nav-icon">🎒</span>
+        <span class="nav-label">INVENTORY</span>
+      </button>
+      <button class="nav-btn" data-page="missions" onclick="navigate('missions', this)">
+        <span class="nav-icon">🎯</span>
+        <span class="nav-label">MISSIONS</span>
+      </button>
+      <button class="nav-btn" data-page="shop" onclick="navigate('shop', this)">
+        <span class="nav-icon">🏪</span>
+        <span class="nav-label">SHOP</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
